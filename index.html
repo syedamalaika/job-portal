@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireHub | Find Your Dream Career</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3 border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+                <i class="bi bi-rocket-takeoff-fill me-2"></i>HireHub
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link fw-medium px-3 active" href="#">Find Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium px-3" href="#">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium px-3" href="#">Salaries</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-primary rounded-pill px-4">Post a Job</button>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-primary rounded-pill px-4">Sign In</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Search -->
+    <section class="hero-search py-5 bg-light border-bottom">
+        <div class="container py-4">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Find Your Next <span class="text-primary">Opportunity</span></h1>
+                    <p class="lead text-muted">Join 100,000+ professionals and discover your dream job today.</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg p-3 rounded-4 search-card mx-auto" style="max-width: 900px;">
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-primary"></i></span>
+                            <input type="text" id="jobSearch" class="form-control border-0 py-3" placeholder="Job title, keywords, or company">
+                        </div>
+                    </div>
+                    <div class="col-md-4 border-start-md">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0"><i class="bi bi-geo-alt text-primary"></i></span>
+                            <input type="text" id="locationSearch" class="form-control border-0 py-3" placeholder="City or remote">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="mainSearchBtn" class="btn btn-primary w-100 py-3 rounded-3 fw-bold">Search Jobs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Filters</h5>
+                        <button class="btn btn-link btn-sm p-0 text-decoration-none" id="resetFilters">Reset</button>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h6 class="fw-bold mb-3">Job Type</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-check" type="checkbox" value="Full-time" id="fullTime">
+                            <label class="form-check-label" for="fullTime">Full-time</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-check" type="checkbox" value="Remote" id="remote">
+                            <label class="form-check-label" for="remote">Remote</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-check" type="checkbox" value="Contract" id="contract">
+                            <label class="form-check-label" for="contract">Contract</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h6 class="fw-bold mb-3">Experience Level</h6>
+                        <select class="form-select border-0 bg-light py-2" id="expLevel">
+                            <option value="all">All Levels</option>
+                            <option value="Entry">Entry Level</option>
+                            <option value="Mid">Mid Level</option>
+                            <option value="Senior">Senior Level</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-section mb-4">
+                        <h6 class="fw-bold mb-3">Salary Range</h6>
+                        <div class="range-value small mb-2 text-muted">$0 - <span id="salaryVal">$200k</span></div>
+                        <input type="range" class="form-range" id="salaryRange" min="0" max="200000" step="5000" value="200000">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0" id="resultsCount">Finding jobs...</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm border dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Sort by: Newest
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item active" href="#">Newest</a></li>
+                            <li><a class="dropdown-item" href="#">Highest Salary</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="jobList" class="row g-3">
+                    <!-- Jobs will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post a Job CTA -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container py-4">
+            <h2 class="fw-bold mb-3">Looking to recruit the best talent?</h2>
+            <p class="lead mb-4 opacity-75">Connect with the right candidates today.</p>
+            <button class="btn btn-light btn-lg rounded-pill px-5 text-primary fw-bold">Post a Job for Free</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-5 border-top">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <div class="col-md-3">
+                    <a class="navbar-brand fw-bold fs-3 text-primary mb-3 d-block" href="#">
+                        <i class="bi bi-rocket-takeoff-fill me-2"></i>HireHub
+                    </a>
+                    <p class="text-muted small">Your platform for the best career opportunities in tech, design, and business.</p>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="fw-bold mb-3">Resources</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">How it works</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Career advice</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold mb-3">Connect</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-primary fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-primary fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-primary fs-5"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 opacity-10">
+            <p class="text-center text-muted small">&copy; 2026 HireHub Job Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Apply Modal -->
+    <div class="modal fade" id="applyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="modalJobTitle">Apply for Job</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="applyForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Resume / CV (PDF)</label>
+                            <input type="file" class="form-control" accept=".pdf" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
